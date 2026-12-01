@@ -56,7 +56,10 @@ def trace_turn(
 
 def get_langfuse_config(session_id: str, user_id: str = "local", extra_config: dict | None = None) -> dict:
     """LangGraph config with a fresh CallbackHandler. Build it inside `trace_turn`, once per run."""
-    config: dict = {"configurable": {"thread_id": session_id}}
+    config: dict = {
+        "configurable": {"thread_id": session_id},
+        "recursion_limit": int(os.getenv("GRAPH_RECURSION_LIMIT", "25")),
+    }
     if extra_config:
         config.update(extra_config)
 

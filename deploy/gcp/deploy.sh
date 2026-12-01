@@ -105,7 +105,7 @@ step "Deploying app (public)"
 ENV_PAIRS=()
 # Adds KEY=VALUE, skipping empty values so the app's own defaults apply.
 add_env() { [[ -n "$2" ]] && ENV_PAIRS+=("$1=$2") || true; }
-for key in LLM_PROVIDER FALLBACK_LLM_PROVIDER OLLAMA_BASE_URL OLLAMA_MODEL GROQ_MODEL DEEPSEEK_BASE_URL DEEPSEEK_MODEL LANGFUSE_BASE_URL; do
+for key in GROQ_MODEL DEEPSEEK_BASE_URL DEEPSEEK_MODEL LANGFUSE_BASE_URL; do
   add_env "$key" "$(env_val "$key")"
 done
 add_env DAILY_GOAL_LIMIT "${DAILY_GOAL_LIMIT:-$(env_val DAILY_GOAL_LIMIT)}"

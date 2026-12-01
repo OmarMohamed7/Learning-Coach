@@ -13,7 +13,7 @@ Browser ──HTTPS──▶ app (Chainlit, public) ──ID token──▶ file
 2. In `learning_coach/.env`, set:
    - `DATABASE_URL`: the Supabase session pooler URL with your real password.
    - `CHAINLIT_AUTH_SECRET`: generate it with `openssl rand -hex 32`.
-   - `OLLAMA_API_KEY`: from https://ollama.com/settings/keys (`OLLAMA_BASE_URL=https://ollama.com`). `GROQ_API_KEY` is the fallback.
+   - `GROQ_API_KEY` (default model) and `DEEPSEEK_API_KEY` (alternative).
 
 ## Deploy (and every redeploy)
 

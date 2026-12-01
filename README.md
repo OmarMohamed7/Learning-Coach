@@ -13,7 +13,7 @@ ORCHESTRATION LAYER (LangGraph workflow)
   │                                                        │
   │ checkpoints after every node                           │ callback traces
   ▼                                                        ▼
-SQLite checkpoint store                          OBSERVABILITY LAYER (Langfuse)
+Postgres checkpoint store                        OBSERVABILITY LAYER (Langfuse)
 ```
 
 ![LangGraph workflow](learning_coach/graph_structure.png)
@@ -22,7 +22,7 @@ The orchestration layer reads notes and session context, and writes progress, th
 
 ### Orchestration layer — LangGraph workflow
 
-A single LangGraph graph with checkpointing after every node (SQLite-backed, so a session can pause and resume):
+A single LangGraph graph with checkpointing after every node (Postgres-backed, so a session can pause and resume):
 
 | Node                   | Responsibility                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------ |
@@ -58,12 +58,11 @@ All LLM calls fan in to a local **Ollama** server (`localhost:11434`), using `qw
 
 ## Tech stack
 
-- **Orchestration:** [LangGraph](https://github.com/langchain-ai/langgraph) + LangChain core, with SQLite/Postgres checkpointers
+- **Orchestration:** [LangGraph](https://github.com/langchain-ai/langgraph) + LangChain core, with a Postgres checkpointer (`AsyncPostgresSaver`)
 - **Tool access:** [MCP](https://modelcontextprotocol.io/) (Model Context Protocol)
 - **Cross-framework delegation:** [A2A SDK](https://github.com/a2aproject/A2A) (JSON-RPC 2.0)
 - **Secondary agent framework:** [CrewAI](https://github.com/crewAIInc/crewAI)
 - **Observability:** [Langfuse](https://langfuse.com/)
-- **Evaluation:** [DeepEval](https://github.com/confident-ai/deepeval)
 - **Local inference:** [Ollama](https://ollama.com/)
 - **UI:** Chainlit
 

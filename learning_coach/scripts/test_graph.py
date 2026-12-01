@@ -15,7 +15,7 @@ import uuid
 
 from dotenv import load_dotenv
 
-load_dotenv()  # must run before importing graph.workflow — curriculum_planner_llm.py reads OLLAMA_MODEL at import time
+load_dotenv()  # must run before importing graph.workflow — LLM settings are read from the environment at import time
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.types import Command

@@ -1,5 +1,5 @@
 # Production-like stack, mirroring the GCP Cloud Run deploy (deploy/gcp/deploy.sh):
-#   app + file-server-mcp + memory-server-mcp. Postgres is Supabase (DATABASE_URL), the LLM is Ollama Cloud (Groq fallback),
+#   app + file-server-mcp + memory-server-mcp. Postgres is Supabase (DATABASE_URL), the LLM is Groq (DeepSeek alternative),
 #   and TLS comes from the host (Cloud Run), so there is no caddy, ollama or postgres container.
 #
 #   docker compose -f docker-compose.prod.yml --env-file learning_coach/.env up -d --build
@@ -10,12 +10,8 @@ services:
     ports: ["8000:8000"]
     environment:
       DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL to the Supabase session pooler URL}
-      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
-      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-https://ollama.com}
-      OLLAMA_API_KEY: ${OLLAMA_API_KEY:?set OLLAMA_API_KEY (https://ollama.com/settings/keys)}
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-gpt-oss:120b}
-      FALLBACK_LLM_PROVIDER: ${FALLBACK_LLM_PROVIDER:-groq}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:?set GROQ_API_KEY}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       CHECKPOINT_DB: data/checkpoints.db
       NOTES_PATH: study_materials/sample_notes
       LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-https://us.cloud.langfuse.com}

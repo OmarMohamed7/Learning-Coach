@@ -17,8 +17,6 @@ def _as_bool(value: str) -> bool:
 
 class Settings(BaseModel):
     # Model configuration
-    ollama_model: str
-    ollama_base_url: str
 
     # Storage
     checkpoint_db: Path
@@ -52,8 +50,6 @@ class Settings(BaseModel):
         load_dotenv(env_file, override=False)
 
         return cls(
-            ollama_model=os.environ["OLLAMA_MODEL"],
-            ollama_base_url=os.environ["OLLAMA_BASE_URL"],
             checkpoint_db=Path(os.environ["CHECKPOINT_DB"]),
             notes_path=Path(os.environ["NOTES_PATH"]),
             langfuse_public_key=os.environ.get("LANGFUSE_PUBLIC_KEY") or None,
